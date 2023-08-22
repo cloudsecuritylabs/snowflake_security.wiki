@@ -54,5 +54,5 @@ ALTER TABLE customer SET data_retention_time_in_days=30;
 
 
 # Data Encryption
-
+-
 
