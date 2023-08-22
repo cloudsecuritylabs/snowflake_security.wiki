@@ -126,3 +126,7 @@ CREATE STAGE hrdata
 
 - Snowflake automatically rotates the account and table master keys when they are more than 30 days old
 - periodic rekeying - table files that were encrypted with keys that were retired over a year ago are automatically re-encrypted using new keys
+
+# Unloading data from Snowflake
+- GET @%salary file:///tmp/data/salary.csv
+- COPY INTO @hrdata/salary-out.csv FROM salary
