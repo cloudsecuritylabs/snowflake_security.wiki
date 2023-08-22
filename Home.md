@@ -72,3 +72,8 @@ ALTER TABLE customer SET data_retention_time_in_days=30;
 - Files can reside in the stage for a very long time
 - Stage must be protected with strong authentication/authorization
 
+### Types of Staging areas
+- Internal Stage - staging provided by Snowflake. This stage can be used when no other storage is available.
+- Customer provided storage - S3 or Blob storage
+
+## Internal Storage
