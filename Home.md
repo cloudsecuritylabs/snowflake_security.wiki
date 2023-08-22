@@ -54,5 +54,18 @@ ALTER TABLE customer SET data_retention_time_in_days=30;
 
 
 # Data Encryption
--
+- Snowflake out-of-the-box encryption
+## Data in Transit
+- typically queries to Snowflake is sent over the Internet, results are sent back internet as well
+- MITM could be a risk
+- Snowflake encrypts all communications by default
+- Snowflake does not allow non-encrypted comm.
+
+## Data at Rest
+- Snowflake provide end-to-end encryption
+- Data is encrypted at rest and only decrypted by the memory of virtual warehouse.
+- Data can be loaded to Snowflake by using SQL statement like INSERT or UPDATE
+- Data can be moved to Snowflake by uploading files first into a "STAGE" and then copying files into Snowflake tables.
+
+## Uploading files to STAGE
 
