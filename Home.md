@@ -76,4 +76,36 @@ ALTER TABLE customer SET data_retention_time_in_days=30;
 - Internal Stage - staging provided by Snowflake. This stage can be used when no other storage is available.
 - Customer provided storage - S3 or Blob storage
 
-## Internal Storage
+## Internal Storage / Snowflake Provided storage
+- Snowflake automatically encrypts all files before loading to a table
+### User stage
+- stage area allocated for each and every individual user
+- data/files are only accessible to a single user
+- PUT file:///tmp/data/salary.csv @~
+### Table Stage
+- staging area for each table
+- data may be copied by many users
+- USE ORGDATA.PUBLIC;
+  PUT file:///tmp/data/salary.csv @%salary;
+### Named storage
+- can be created, configured and shared
+- CREATE STAGE employees
+- PUT file:///tmp/data/salary.csv @salary
+
+## Customer provided storage
+- customer must decide what files to encrypt
+- No encryption -> not recommended
+- SSE - use encryption provided by the cloud provider
+- CSE - client side encryption - most secure
+
+### Examples
+```
+aws s3 cp --sse AES256 salary.csv s3://security/hr/
+
+at Snowflake:
+
+CREATE STAGE hrdata
+  url='s3://security/hr/'
+  credentials=(aws_key_id='<KEY_ID>' aws_secret_key='<SECRET_KEY>')
+  encryption=(type = 'AWS_SSE_S3');
+```
