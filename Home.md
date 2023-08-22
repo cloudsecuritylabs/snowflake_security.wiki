@@ -109,3 +109,11 @@ CREATE STAGE hrdata
   credentials=(aws_key_id='<KEY_ID>' aws_secret_key='<SECRET_KEY>')
   encryption=(type = 'AWS_SSE_S3');
 ```
+
+## Storage Integration
+- with storage integration, there is no need to include credentials in queries
+- customer must ensure what types of data are loaded to the storage.
+
+# Snowflake Key - Wrapping
+- Master Key
+- DEK - data encryption key
