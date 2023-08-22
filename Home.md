@@ -68,4 +68,7 @@ ALTER TABLE customer SET data_retention_time_in_days=30;
 - Data can be moved to Snowflake by uploading files first into a "STAGE" and then copying files into Snowflake tables.
 
 ## Uploading files to STAGE
+- uploading and copying are two separate operations in Snowflake
+- Files can reside in the stage for a very long time
+- Stage must be protected with strong authentication/authorization
 
