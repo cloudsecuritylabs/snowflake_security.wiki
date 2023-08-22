@@ -117,3 +117,12 @@ CREATE STAGE hrdata
 # Snowflake Key - Wrapping
 - Master Key
 - DEK - data encryption key
+
+## Hierarchical Key Model
+- File Key - used to encrypt/decrypt individual table files. keys are encrypted and stored in the files metadata!
+- Table Master Key - used to encrypt/decrypt file keys
+- Account Master Key - used to encrypt/decrypt table master keys
+- Root keys - Used to encrypt and decrypt the account master keys. Only reside in a HSM module. Root key is the only key that is stored in clear text and never leaves the hardware module.
+
+- Snowflake automatically rotates the account and table master keys when they are more than 30 days old
+- periodic rekeying - table files that were encrypted with keys that were retired over a year ago are automatically re-encrypted using new keys
