@@ -1,9 +1,11 @@
 # Questions
-## Is snowflake accounts Azure AD integrated?
+## Is snowflake account Azure AD integrated?
 ## Is there MFA enabled?
 ## Is privatelink used for Snowflake connectivity? 
 ## Is customer managed keys used for Snowflake databases?
 ## Is external storage used or internal storage for data load/unload?
+## Is network policy applied at the account level of user level?
+## Snowflake does not support IPv6 in network policies.
 
 
 # Org Structure Security: Single or Multiple Accounts?
@@ -184,4 +186,38 @@ CREATE USER snowuser PASSWORD='snow';
 - when a user is created initially, Snowflake does not validate the password strength
 - once created however, Snowflake enforces strong password - 8 char, 1 digit, 1 uppercase, 1 lowercase
 - set the MUST_CHANGE_PASSSWORD parameter to true whenever a new user is created.
+- CLIENT_SESSION_KEEP_ALIVE set to FALSE
 
+# MFA in Snowflake
+- MFA support in Snowflake is both for web UI and the SnowSQL commandline
+- supports caching of MFA tokens, which can be turned off using ALLOW_CLIENT_MFA_CACHING parameter
+
+# SSO Integration
+There are two type of services:
+- The identity provider (Azure AD, OKTA - they use SAML 2.0)
+- The service provider (Snowflake)
+- Easy to enforce session timeout, MFA, auditing
+- NOTE: when moving to SSO, we should disable local authentication by:
+```
+ALTER USER basu SET PASSWORD='';
+```
+
+## Key Pair Authentication
+
+# Network Access Control
+------------------------------
+## Account level
+allow access from any IP in the IP range, inserted within the CIDR format, of 1.2.3.0 to 1.2.3.255, excluding 1.2.3.1:
+```
+CREATE NETWORK POLICY candy_office
+ALLOWED_IP_LIST = ('1.2.3.0/24')
+BLOCKED_IP_LIST = ('1.2.3.1/32');
+ALTER ACCOUNT SET NETWORK_POLICY="branch_office";
+```
+## User level network policy
+```
+ALTER USER BASU SET NETWORK_POLICY='branch_OFFICE';
+```
+## Limitations with network level policy
+- no granularity: no groups in Snowflake
+- no-support for IPv6
