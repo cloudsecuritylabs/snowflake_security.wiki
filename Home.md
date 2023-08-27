@@ -152,3 +152,36 @@ CREATE STAGE hrdata
 - If there is data breach, customer can block Snowflake from decrypting data
 
 # Application Level Encryption
+- application level encryption is a client side encryption and provides greater control without sharing any keys to Snowflake
+- user encrypts data before uploading to Snowflake
+- con is that it will make harder for the end user to analyze the data
+
+# Authentication
+=================
+## User Management in Snowflake
+- can be manually created (local to Snowflake)
+- can be integrated with an identity provider - Azure AD or Okta
+```
+CREATE USER snowuser PASSWORD='snow';
+```
+
+- There is no password policy on the password. It could allow a very weak password for a new user.
+- Use MFA/2FA
+
+## User Provisioning
+- Centralized management of user creation, modification and removal
+- Snowflake supports Okta, Azure AD which enables SSO and enforcement of authentication policy.
+## SCIM integration (System for Cross Domain Identity Management)
+- create a security integration of SCIM type
+- Assign a role
+- Generate API access token
+## User Provisioning using SQL integration
+### Snowflake's Built in Authentication
+- easy to configure and use
+- basic auth enables users to enter passwd in the UI or in the SnowSQL commandline.
+- least desired, no option to set password length and expiry
+### Password policy enforcement
+- when a user is created initially, Snowflake does not validate the password strength
+- once created however, Snowflake enforces strong password - 8 char, 1 digit, 1 uppercase, 1 lowercase
+- set the MUST_CHANGE_PASSSWORD parameter to true whenever a new user is created.
+
