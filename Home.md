@@ -1,3 +1,11 @@
+# Questions
+## Is snowflake accounts Azure AD integrated?
+## Is there MFA enabled?
+## Is privatelink used for Snowflake connectivity? 
+## Is customer managed keys used for Snowflake databases?
+## Is external storage used or internal storage for data load/unload?
+
+
 # Org Structure Security: Single or Multiple Accounts?
 - How to solve prod, non-prod, dev with a single account?
 - How to keep isolation between different businesses?
@@ -136,3 +144,11 @@ CREATE STAGE hrdata
 - CREATE EXTERNAL TABLE
 - Read only table, slower, used with data lake
 - Access to these files must be restricted and monitored
+
+# Customer Managed Keys
+## Are you using Customer Managed Keys?
+- Tri-secret Secure
+- With Tri-Secret Secure, data in Snowflake can't be decrypted without the approval of a customer
+- If there is data breach, customer can block Snowflake from decrypting data
+
+# Application Level Encryption
