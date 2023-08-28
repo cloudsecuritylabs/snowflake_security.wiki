@@ -1,6 +1,7 @@
 # Questions
 ## Is snowflake account Azure AD integrated?
 ## Is there MFA enabled?
+## What is the version of Snowflake used for the account?
 ## Is privatelink used for Snowflake connectivity? 
 ## Is customer managed keys used for Snowflake databases?
 ## Is external storage used or internal storage for data load/unload?
@@ -221,3 +222,9 @@ ALTER USER BASU SET NETWORK_POLICY='branch_OFFICE';
 ## Limitations with network level policy
 - no granularity: no groups in Snowflake
 - no-support for IPv6
+
+# Private Link Integration
+-----------------
+- Privatelink is only supported for the Business Critical plan.
+
+# Authorization - Data Access Control
