@@ -2,6 +2,7 @@
 ## How many "organizations" are there for the company?
 ## How many accounts are there per organizations?
 ## What is the limit for the number of accounts an admin can create per organization?
+## How many users are there with ORGADMIN role?
 ## Is snowflake account Azure AD integrated?
 ## Is there MFA enabled?
 ## What is the version of Snowflake used for the account?
